@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<title>SkyCast</title>
+</head>
+
+<body class="gradient">
+
+<header class="navbar">
+<div class="logo">🌦 SkyCast</div>
+<div class="links">
+<a href="/">Home</a>
+<a href="/dashboard/">Dashboard</a>
+<a href="/auth/logout">Logout</a>
+</div>
+</header>
+
+<main class="container">
+
+<section class="hero glass">
+<form method="POST" class="search">
+<input name="city" placeholder="Search city">
+<button>Search</button>
+</form>
+
+{% if weather %}
+<h2 class="temp">{{weather.city}} {{weather.temp}}°C</h2>
+<img class="icon" src="https://openweathermap.org/img/wn/{{weather.icon}}@2x.png">
+<p>{{weather.desc}}</p>
+<p>{{advice}}</p>
+
+<div id="map" class="map"></div>
+<canvas id="chart"></canvas>
+
+<script>
+var map=L.map('map').setView([{{weather.lat}},{{weather.lon}}],10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+L.marker([{{weather.lat}},{{weather.lon}}]).addTo(map);
+
+var ctx=document.getElementById('chart');
+new Chart(ctx,{type:'line',data:{labels:[{% for f in forecast %}"{{f.time}}",{% endfor %}],datasets:[{label:'Temp',data:[{% for f in forecast %}{{f.temp}},{% endfor %}]}]}});
+</script>
+{% endif %}
+</section>
+
+<section class="cities glass">
+<h3>Saved Cities</h3>
+<div class="city-grid">
+<div class="city-card">Chennai 27°C</div>
+<div class="city-card">Bangalore 24°C</div>
+<div class="city-card">Delhi 31°C</div>
+</div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+<a href="/">Home</a>
+<a href="/dashboard/">Dashboard</a>
+<a href="/auth/logout">Logout</a>
+</nav>
+
+</body>
+</html>

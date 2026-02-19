@@ -1,0 +1,96 @@
+
+body{margin:0;font-family:Inter,Arial}
+.gradient{background:linear-gradient(135deg,#6dd5fa,#2980b9);min-height:100vh}
+.container{max-width:1000px;margin:auto;padding:20px}
+.glass{background:rgba(255,255,255,.2);backdrop-filter:blur(12px);padding:20px;border-radius:20px;margin-bottom:20px}
+.navbar{display:flex;justify-content:space-between;padding:15px;color:white}
+.links a{margin-left:15px;color:white;text-decoration:none}
+.logo{font-weight:700}
+.search{display:flex;gap:10px}
+.temp{font-size:32px}
+.map{height:220px;border-radius:12px;margin-top:10px}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.city-card{background:rgba(255,255,255,.3);padding:12px;border-radius:12px;text-align:center}
+.bottom-nav{display:none}
+@media(max-width:768px){
+.navbar{display:none}
+.bottom-nav{display:flex;position:fixed;bottom:0;width:100%;justify-content:space-around;background:white;padding:10px}
+}
+.icon{animation:spin 8s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.rain{animation:rain 1s linear infinite}
+@keyframes rain{from{background-position:0 0}to{background-position:0 20px}}
+.sun{animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+
+/* LOGIN UI */
+.login-wrapper{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.login-card{
+max-width:420px;
+width:100%;
+text-align:center;
+}
+
+.login-header h1{
+margin-bottom:6px;
+color:white;
+}
+
+.login-header p{
+color:#eef;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.login-form{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.login-form input{
+padding:12px;
+border-radius:12px;
+border:none;
+outline:none;
+}
+
+.primary-btn{
+padding:12px;
+border:none;
+border-radius:12px;
+background:#1e88ff;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.2s;
+}
+
+.primary-btn:hover{
+transform:translateY(-1px);
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.login-extra{
+margin-top:10px;
+color:white;
+}
+
+
+/* micro interactions */
+input:focus{box-shadow:0 0 0 2px rgba(30,136,255,.3)}
+.primary-btn:active{transform:scale(.97)}
+.loading{opacity:.6;pointer-events:none}
+.success{animation:fadeSuccess .6s}
+@keyframes fadeSuccess{from{opacity:0}to{opacity:1}}
+.social-row{display:flex;gap:10px;margin-top:10px}
+.social-btn{flex:1;padding:10px;border-radius:10px;background:white}

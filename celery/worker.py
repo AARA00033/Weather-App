@@ -1,0 +1,1 @@
+print('Celery worker placeholder for daily alerts')

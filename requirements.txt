@@ -1,0 +1,12 @@
+
+flask
+flask_sqlalchemy
+requests
+flask_login
+gunicorn
+python-dotenv
+celery
+redis
+openai
+chartjs
+leaflet

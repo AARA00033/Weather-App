@@ -1,0 +1,1 @@
+FROM python:3.11\nWORKDIR /app\nCOPY . .\nRUN pip install -r requirements.txt\nCMD ['gunicorn','run:app']

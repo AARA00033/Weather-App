@@ -1,0 +1,1 @@
+window.onload=()=>{var s=document.getElementById('splash');if(s)s.style.display='none'}
